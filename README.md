@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # AeroGuard AI
 
 Edge-optimized aircraft engine failure prediction and RUL estimation on NASA C-MAPSS.
