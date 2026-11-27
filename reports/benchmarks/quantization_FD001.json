@@ -1,0 +1,135 @@
+{
+  "keras_model": "C:\\Users\\Panshul Bhardwaj\\Downloads\\AeroGuard-AI\\AeroGuard-AI\\models\\student\\FD001\\student_baseline.keras",
+  "fp32_tflite": "models\\optimized\\FD001\\student_fp32.tflite",
+  "int8_tflite": "models\\optimized\\FD001\\student_int8.tflite",
+  "fp32_tflite_bytes": 77704,
+  "int8_tflite_bytes": 26728,
+  "keras_file_bytes": 123639,
+  "calibration_samples": 500,
+  "inspect_fp32": {
+    "input_dtype": "float32",
+    "output_dtype": "float32",
+    "input_quant": [
+      0.0,
+      0
+    ],
+    "output_quant": [
+      0.0,
+      0
+    ],
+    "ops": {
+      "EXPAND_DIMS": 4,
+      "CONV_2D": 2,
+      "RESHAPE": 5,
+      "MAX_POOL_2D": 2,
+      "SHAPE": 1,
+      "STRIDED_SLICE": 1,
+      "PACK": 1,
+      "FULLY_CONNECTED": 2
+    },
+    "weight_dtypes_of_conv_dense_ops": {
+      "float32": 4
+    },
+    "tensor_dtypes": {
+      "float32": 26,
+      "int32": 11
+    },
+    "all_conv_dense_weights_int8": false
+  },
+  "inspect_int8": {
+    "input_dtype": "int8",
+    "output_dtype": "int8",
+    "input_quant": [
+      0.055624477565288544,
+      -1
+    ],
+    "output_quant": [
+      0.5243008136749268,
+      -128
+    ],
+    "ops": {
+      "EXPAND_DIMS": 4,
+      "CONV_2D": 2,
+      "RESHAPE": 5,
+      "MAX_POOL_2D": 2,
+      "SHAPE": 1,
+      "STRIDED_SLICE": 1,
+      "PACK": 1,
+      "FULLY_CONNECTED": 2
+    },
+    "weight_dtypes_of_conv_dense_ops": {
+      "int8": 4
+    },
+    "tensor_dtypes": {
+      "int8": 22,
+      "int32": 15
+    },
+    "all_conv_dense_weights_int8": true
+  },
+  "keras_vs_fp32_tflite_val": {
+    "mean_abs_diff_cycles": 7.566220119770151e-06,
+    "max_abs_diff_cycles": 4.57763671875e-05,
+    "rmse_diff_cycles": 1.040515326167224e-05,
+    "correlation": 0.999999999999966
+  },
+  "fp32_vs_int8_val": {
+    "mean_abs_diff_cycles": 0.4929027557373047,
+    "max_abs_diff_cycles": 2.282928466796875,
+    "rmse_diff_cycles": 0.6106513738632202,
+    "correlation": 0.9999144172268608
+  },
+  "fp32_vs_int8_test": {
+    "mean_abs_diff_cycles": 0.5457710027694702,
+    "max_abs_diff_cycles": 10.11700439453125,
+    "rmse_diff_cycles": 1.1596918106079102,
+    "correlation": 0.9995817156521433
+  },
+  "fp32": {
+    "val_capped_rul": {
+      "n": 2872,
+      "rmse": 13.226826225314626,
+      "mae": 10.103056052269046,
+      "r2": 0.8920064662826016,
+      "nasa_score": 7900.732384605044
+    },
+    "test_true_rul": {
+      "n": 100,
+      "rmse": 15.17994675713561,
+      "mae": 11.647036294937134,
+      "r2": 0.8665615611338158,
+      "nasa_score": 314.70726783133864
+    },
+    "test_capped_rul": {
+      "n": 100,
+      "rmse": 14.034270037457823,
+      "mae": 10.584172372817994,
+      "r2": 0.8773493233505962,
+      "nasa_score": 282.49476826450314
+    }
+  },
+  "int8": {
+    "val_capped_rul": {
+      "n": 2872,
+      "rmse": 13.250474713770624,
+      "mae": 10.096417019626225,
+      "r2": 0.8916199537723313,
+      "nasa_score": 8042.849525655063
+    },
+    "test_true_rul": {
+      "n": 100,
+      "rmse": 14.903255884839895,
+      "mae": 11.456668696403504,
+      "r2": 0.8713816978600961,
+      "nasa_score": 298.0543146509828
+    },
+    "test_capped_rul": {
+      "n": 100,
+      "rmse": 13.782708233632418,
+      "mae": 10.403312678337096,
+      "r2": 0.8817068990726578,
+      "nasa_score": 267.5240674727839
+    }
+  },
+  "size_reduction_pct": 65.60280037063728,
+  "student_tag": "baseline"
+}

@@ -1,0 +1,64 @@
+{
+  "model": "student_cnn_distilled",
+  "subset": "FD001",
+  "created_utc": "2026-11-27T17:56:30.064072+00:00",
+  "seed": 42,
+  "window": 50,
+  "n_features": 15,
+  "target_scale": 125.0,
+  "params": 18081,
+  "model_file_bytes": 123639,
+  "epochs_run": 23,
+  "best_val_loss": 0.01356235146522522,
+  "train_seconds": 18.1,
+  "val_capped_rul": {
+    "n": 2872,
+    "rmse": 13.957888314430502,
+    "mae": 11.205284556306504,
+    "r2": 0.8797386999095834,
+    "nasa_score": 7936.938711268116
+  },
+  "test_true_rul": {
+    "n": 100,
+    "rmse": 15.827741150552187,
+    "mae": 11.764334468841552,
+    "r2": 0.854929758489649,
+    "nasa_score": 335.4089635318557
+  },
+  "test_capped_rul": {
+    "n": 100,
+    "rmse": 14.332398951476117,
+    "mae": 10.757771663665771,
+    "r2": 0.8720830580952204,
+    "nasa_score": 285.3224472852148
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 32,
+    "python": "3.11.9",
+    "tensorflow": "2.16.2",
+    "gpus": []
+  },
+  "config": {
+    "student": {
+      "filters": [
+        32,
+        32
+      ],
+      "kernel_sizes": [
+        5,
+        3
+      ],
+      "dense_units": 32,
+      "dropout": 0.2,
+      "l2": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 128,
+      "epochs": 80,
+      "patience": 12
+    },
+    "distillation_alpha": 0.5,
+    "teacher": "models\\teacher\\FD001\\teacher_lstm.keras"
+  }
+}

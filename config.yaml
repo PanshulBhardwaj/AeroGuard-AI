@@ -1,0 +1,70 @@
+seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  subset: FD001            # FD001 | FD002 | FD003 | FD004
+  rul_cap: 125             # piecewise-linear RUL ceiling for training targets (null = no cap)
+  constant_std_tol: 1.0e-8 # sensors with train std below this are flagged uninformative
+  val_fraction: 0.2        # fraction of ENGINES held out for validation
+  include_op_settings: false   # add op_setting_1..3 as model inputs (single-condition subsets only)
+  per_condition_norm: auto     # auto => on for FD002/FD004 (6 operating conditions), off for FD001/FD003
+  n_conditions: 6              # clusters used for per-condition normalization
+
+window:
+  length: 50
+  stride: 1
+
+teacher:
+  lstm_units: [64, 32]
+  dense_units: 32
+  dropout: 0.2
+  l2: 1.0e-5
+  learning_rate: 1.0e-3
+  batch_size: 128
+  epochs: 60
+  patience: 10             # early stopping on validation loss
+
+student:
+  filters: [32, 32]
+  kernel_sizes: [5, 3]
+  dense_units: 32
+  dropout: 0.2
+  l2: 1.0e-5
+  learning_rate: 1.0e-3
+  batch_size: 128
+  epochs: 80
+  patience: 12
+
+distillation:
+  alpha: 0.5               # weight on TRUE labels; (1 - alpha) goes to the teacher's predictions
+
+quantization:
+  calibration_samples: 500 # representative windows sampled from the training set
+
+pruning:
+  sparsities: [0.3, 0.5, 0.7]
+  finetune_epochs: 15
+  finetune_lr: 1.0e-4
+
+benchmark:
+  warmup: 50
+  runs: 500
+
+# ---- dashboard (UI) settings -------------------------------------------------------------
+# Health cut-offs on PREDICTED RUL (cycles). Starting values chosen for this prototype; they are
+# not derived from any airworthiness standard, so tune them to your own risk appetite.
+health:
+  healthy_min_rul: 80      # RUL >= this        -> Healthy
+  attention_max_rul: 30    # RUL <  this        -> Needs attention (between the two = Degrading)
+
+# Dashboard-side deviation monitor (NOT the Isolation Forest): smoothed sensor deviation from the
+# fleet's early-life behaviour, in units of early-life standard deviations.
+anomaly_view:
+  baseline_cycles: 30      # first N cycles of every training engine define "early life"
+  smoothing_cycles: 5      # rolling mean applied before comparing with the baseline
+  z_threshold: 3.0         # a channel is "deviating" when |smoothed z| >= this
+  min_channels: 2          # flag a cycle only if at least this many channels deviate
+
+dashboard:
+  history_max: 2000        # prediction-history rows kept per browser session

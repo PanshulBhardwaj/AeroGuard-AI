@@ -1,0 +1,580 @@
+{
+  "quantization": {
+    "keras_model": "C:\\Users\\Panshul Bhardwaj\\Downloads\\AeroGuard-AI\\AeroGuard-AI\\models\\student\\FD001\\student_baseline.keras",
+    "fp32_tflite": "models\\optimized\\FD001\\student_fp32.tflite",
+    "int8_tflite": "models\\optimized\\FD001\\student_int8.tflite",
+    "fp32_tflite_bytes": 77704,
+    "int8_tflite_bytes": 26728,
+    "keras_file_bytes": 123639,
+    "calibration_samples": 500,
+    "inspect_fp32": {
+      "input_dtype": "float32",
+      "output_dtype": "float32",
+      "input_quant": [
+        0.0,
+        0
+      ],
+      "output_quant": [
+        0.0,
+        0
+      ],
+      "ops": {
+        "EXPAND_DIMS": 4,
+        "CONV_2D": 2,
+        "RESHAPE": 5,
+        "MAX_POOL_2D": 2,
+        "SHAPE": 1,
+        "STRIDED_SLICE": 1,
+        "PACK": 1,
+        "FULLY_CONNECTED": 2
+      },
+      "weight_dtypes_of_conv_dense_ops": {
+        "float32": 4
+      },
+      "tensor_dtypes": {
+        "float32": 26,
+        "int32": 11
+      },
+      "all_conv_dense_weights_int8": false
+    },
+    "inspect_int8": {
+      "input_dtype": "int8",
+      "output_dtype": "int8",
+      "input_quant": [
+        0.055624477565288544,
+        -1
+      ],
+      "output_quant": [
+        0.5243008136749268,
+        -128
+      ],
+      "ops": {
+        "EXPAND_DIMS": 4,
+        "CONV_2D": 2,
+        "RESHAPE": 5,
+        "MAX_POOL_2D": 2,
+        "SHAPE": 1,
+        "STRIDED_SLICE": 1,
+        "PACK": 1,
+        "FULLY_CONNECTED": 2
+      },
+      "weight_dtypes_of_conv_dense_ops": {
+        "int8": 4
+      },
+      "tensor_dtypes": {
+        "int8": 22,
+        "int32": 15
+      },
+      "all_conv_dense_weights_int8": true
+    },
+    "keras_vs_fp32_tflite_val": {
+      "mean_abs_diff_cycles": 7.566220119770151e-06,
+      "max_abs_diff_cycles": 4.57763671875e-05,
+      "rmse_diff_cycles": 1.040515326167224e-05,
+      "correlation": 0.999999999999966
+    },
+    "fp32_vs_int8_val": {
+      "mean_abs_diff_cycles": 0.4929027557373047,
+      "max_abs_diff_cycles": 2.282928466796875,
+      "rmse_diff_cycles": 0.6106513738632202,
+      "correlation": 0.9999144172268608
+    },
+    "fp32_vs_int8_test": {
+      "mean_abs_diff_cycles": 0.5457710027694702,
+      "max_abs_diff_cycles": 10.11700439453125,
+      "rmse_diff_cycles": 1.1596918106079102,
+      "correlation": 0.9995817156521433
+    },
+    "fp32": {
+      "val_capped_rul": {
+        "n": 2872,
+        "rmse": 13.226826225314626,
+        "mae": 10.103056052269046,
+        "r2": 0.8920064662826016,
+        "nasa_score": 7900.732384605044
+      },
+      "test_true_rul": {
+        "n": 100,
+        "rmse": 15.17994675713561,
+        "mae": 11.647036294937134,
+        "r2": 0.8665615611338158,
+        "nasa_score": 314.70726783133864
+      },
+      "test_capped_rul": {
+        "n": 100,
+        "rmse": 14.034270037457823,
+        "mae": 10.584172372817994,
+        "r2": 0.8773493233505962,
+        "nasa_score": 282.49476826450314
+      }
+    },
+    "int8": {
+      "val_capped_rul": {
+        "n": 2872,
+        "rmse": 13.250474713770624,
+        "mae": 10.096417019626225,
+        "r2": 0.8916199537723313,
+        "nasa_score": 8042.849525655063
+      },
+      "test_true_rul": {
+        "n": 100,
+        "rmse": 14.903255884839895,
+        "mae": 11.456668696403504,
+        "r2": 0.8713816978600961,
+        "nasa_score": 298.0543146509828
+      },
+      "test_capped_rul": {
+        "n": 100,
+        "rmse": 13.782708233632418,
+        "mae": 10.403312678337096,
+        "r2": 0.8817068990726578,
+        "nasa_score": 267.5240674727839
+      }
+    },
+    "size_reduction_pct": 65.60280037063728,
+    "student_tag": "baseline"
+  },
+  "benchmark": {
+    "subset": "FD001",
+    "machine": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "logical_cpus": 32,
+      "python": "3.11.9",
+      "tensorflow": "2.16.2",
+      "gpus": [],
+      "physical_cpus": 24,
+      "ram_gb": 16.9,
+      "inference_threads": 1
+    },
+    "models": {
+      "teacher_lstm_keras_fp32": {
+        "file": "models\\teacher\\FD001\\teacher_lstm.keras",
+        "file_bytes": 173664,
+        "runtime": "tensorflow-keras",
+        "params": 33985,
+        "latency": {
+          "runs": 500,
+          "warmup": 50,
+          "mean_ms": 226.18059340282343,
+          "median_ms": 198.8959499867633,
+          "p95_ms": 451.697385078296,
+          "min_ms": 181.46869994234294,
+          "max_ms": 544.3624000763521,
+          "std_ms": 74.26370597632364
+        },
+        "memory": {
+          "runtime": "tensorflow-keras",
+          "rss_after_runtime_import_mb": 395.4,
+          "rss_after_model_load_mb": 419.7,
+          "rss_after_inference_mb": 426.5,
+          "model_delta_mb": 31.2
+        }
+      },
+      "student_baseline_keras_fp32": {
+        "file": "models\\student\\FD001\\student_baseline.keras",
+        "file_bytes": 123639,
+        "runtime": "tensorflow-keras",
+        "params": 18081,
+        "latency": {
+          "runs": 500,
+          "warmup": 50,
+          "mean_ms": 10.147821597289294,
+          "median_ms": 9.021450008731335,
+          "p95_ms": 15.18633993109687,
+          "min_ms": 7.48339993879199,
+          "max_ms": 43.38099993765354,
+          "std_ms": 4.203006838127387
+        },
+        "memory": {
+          "runtime": "tensorflow-keras",
+          "rss_after_runtime_import_mb": 395.5,
+          "rss_after_model_load_mb": 418.7,
+          "rss_after_inference_mb": 423.7,
+          "model_delta_mb": 28.2
+        }
+      },
+      "student_tflite_fp32": {
+        "file": "models\\optimized\\FD001\\student_fp32.tflite",
+        "file_bytes": 77704,
+        "runtime": "tensorflow-lite",
+        "params": null,
+        "latency": {
+          "runs": 500,
+          "warmup": 50,
+          "mean_ms": 0.016594199696555734,
+          "median_ms": 0.016200006939470768,
+          "p95_ms": 0.01680001150816679,
+          "min_ms": 0.01580000389367342,
+          "max_ms": 0.0790000194683671,
+          "std_ms": 0.003975437332500772
+        },
+        "memory": {
+          "runtime": "tensorflow-lite",
+          "rss_after_runtime_import_mb": 411.0,
+          "rss_after_model_load_mb": 411.9,
+          "rss_after_inference_mb": 412.1,
+          "model_delta_mb": 1.1
+        }
+      },
+      "student_tflite_int8": {
+        "file": "models\\optimized\\FD001\\student_int8.tflite",
+        "file_bytes": 26728,
+        "runtime": "tensorflow-lite",
+        "params": null,
+        "latency": {
+          "runs": 500,
+          "warmup": 50,
+          "mean_ms": 0.05098639987409115,
+          "median_ms": 0.05000003147870302,
+          "p95_ms": 0.055909960065037005,
+          "min_ms": 0.04800001624971628,
+          "max_ms": 0.14549994375556707,
+          "std_ms": 0.004923030708620402
+        },
+        "memory": {
+          "runtime": "tensorflow-lite",
+          "rss_after_runtime_import_mb": 411.0,
+          "rss_after_model_load_mb": 412.0,
+          "rss_after_inference_mb": 412.2,
+          "model_delta_mb": 1.2
+        }
+      },
+      "student_pruned30_int8": {
+        "file": "models\\optimized\\FD001\\student_pruned30_int8.tflite",
+        "file_bytes": 27112,
+        "runtime": "tensorflow-lite",
+        "params": null,
+        "latency": {
+          "runs": 500,
+          "warmup": 50,
+          "mean_ms": 0.07425340008921921,
+          "median_ms": 0.048600020818412304,
+          "p95_ms": 0.08451495086774229,
+          "min_ms": 0.04770001396536827,
+          "max_ms": 3.2372999703511596,
+          "std_ms": 0.17646381291334695
+        },
+        "memory": {
+          "runtime": "tensorflow-lite",
+          "rss_after_runtime_import_mb": 411.1,
+          "rss_after_model_load_mb": 412.1,
+          "rss_after_inference_mb": 412.2,
+          "model_delta_mb": 1.1
+        }
+      },
+      "student_pruned50_int8": {
+        "file": "models\\optimized\\FD001\\student_pruned50_int8.tflite",
+        "file_bytes": 27112,
+        "runtime": "tensorflow-lite",
+        "params": null,
+        "latency": {
+          "runs": 500,
+          "warmup": 50,
+          "mean_ms": 0.05072440067306161,
+          "median_ms": 0.04994997289031744,
+          "p95_ms": 0.05680496688000857,
+          "min_ms": 0.04780001472681761,
+          "max_ms": 0.0735999783501029,
+          "std_ms": 0.0031257122566668975
+        },
+        "memory": {
+          "runtime": "tensorflow-lite",
+          "rss_after_runtime_import_mb": 411.8,
+          "rss_after_model_load_mb": 412.8,
+          "rss_after_inference_mb": 413.0,
+          "model_delta_mb": 1.1
+        }
+      },
+      "student_pruned70_int8": {
+        "file": "models\\optimized\\FD001\\student_pruned70_int8.tflite",
+        "file_bytes": 27112,
+        "runtime": "tensorflow-lite",
+        "params": null,
+        "latency": {
+          "runs": 500,
+          "warmup": 50,
+          "mean_ms": 0.050086199305951595,
+          "median_ms": 0.04870002157986164,
+          "p95_ms": 0.05380494985729455,
+          "min_ms": 0.047900015488266945,
+          "max_ms": 0.12360000982880592,
+          "std_ms": 0.006016696112037743
+        },
+        "memory": {
+          "runtime": "tensorflow-lite",
+          "rss_after_runtime_import_mb": 411.4,
+          "rss_after_model_load_mb": 412.4,
+          "rss_after_inference_mb": 412.6,
+          "model_delta_mb": 1.2
+        }
+      }
+    },
+    "preprocessing": {
+      "runs": 500,
+      "warmup": 50,
+      "mean_ms": 2.0621205996721983,
+      "median_ms": 1.993150042835623,
+      "p95_ms": 2.220730029512197,
+      "min_ms": 1.895699999295175,
+      "max_ms": 12.437000055797398,
+      "std_ms": 0.5734701537339284,
+      "note": "transform + window of the last 50 raw rows of one engine"
+    }
+  },
+  "pruning": {
+    "student": "baseline",
+    "subset": "FD001",
+    "runs": [
+      {
+        "target_sparsity": 0.3,
+        "prunable_weights": 17760,
+        "zero_weights": 5327,
+        "sparsity": 0.29994369369369367,
+        "total_params": 18081,
+        "nonzero_params_estimate": 12754,
+        "val_rmse_right_after_pruning_before_finetune": 14.524677655111278,
+        "keras_file_bytes": 123161,
+        "keras_file_gzip_bytes": 56417,
+        "int8_tflite_bytes": 27112,
+        "int8_tflite_gzip_bytes": 18009,
+        "int8_test_true_rul": {
+          "n": 100,
+          "rmse": 14.704251245949692,
+          "mae": 11.250964393615723,
+          "r2": 0.8747936701740461,
+          "nasa_score": 285.63473307555046
+        },
+        "fp32_test_true_rul": {
+          "n": 100,
+          "rmse": 15.024539384573016,
+          "mae": 11.523894186019897,
+          "r2": 0.8692797743856364,
+          "nasa_score": 300.24555817262944
+        },
+        "val_capped_rul_fp32": {
+          "n": 2872,
+          "rmse": 12.996928359798103,
+          "mae": 9.997981192507783,
+          "r2": 0.8957279512375665,
+          "nasa_score": 7609.651306344343
+        }
+      },
+      {
+        "target_sparsity": 0.5,
+        "prunable_weights": 17760,
+        "zero_weights": 8880,
+        "sparsity": 0.5,
+        "total_params": 18081,
+        "nonzero_params_estimate": 9201,
+        "val_rmse_right_after_pruning_before_finetune": 18.568262011202254,
+        "keras_file_bytes": 123161,
+        "keras_file_gzip_bytes": 45344,
+        "int8_tflite_bytes": 27112,
+        "int8_tflite_gzip_bytes": 15458,
+        "int8_test_true_rul": {
+          "n": 100,
+          "rmse": 14.84050793416562,
+          "mae": 11.607502961158753,
+          "r2": 0.8724624744427532,
+          "nasa_score": 321.91242635430405
+        },
+        "fp32_test_true_rul": {
+          "n": 100,
+          "rmse": 15.089640503302977,
+          "mae": 11.695463042259217,
+          "r2": 0.8681445023301575,
+          "nasa_score": 321.79057583757174
+        },
+        "val_capped_rul_fp32": {
+          "n": 2872,
+          "rmse": 12.834008823234862,
+          "mae": 9.767644093063216,
+          "r2": 0.8983257157871958,
+          "nasa_score": 7371.904617980633
+        }
+      },
+      {
+        "target_sparsity": 0.7,
+        "prunable_weights": 17760,
+        "zero_weights": 12431,
+        "sparsity": 0.6999436936936937,
+        "total_params": 18081,
+        "nonzero_params_estimate": 5650,
+        "val_rmse_right_after_pruning_before_finetune": 29.548186415028102,
+        "keras_file_bytes": 123161,
+        "keras_file_gzip_bytes": 32721,
+        "int8_tflite_bytes": 27112,
+        "int8_tflite_gzip_bytes": 11682,
+        "int8_test_true_rul": {
+          "n": 100,
+          "rmse": 16.03877184507431,
+          "mae": 12.203597469329834,
+          "r2": 0.8510355371949634,
+          "nasa_score": 362.30496701036964
+        },
+        "fp32_test_true_rul": {
+          "n": 100,
+          "rmse": 16.379699141974626,
+          "mae": 12.404024953842162,
+          "r2": 0.8446353193190705,
+          "nasa_score": 405.243449626285
+        },
+        "val_capped_rul_fp32": {
+          "n": 2872,
+          "rmse": 13.233536534377004,
+          "mae": 10.086665497682885,
+          "r2": 0.8918968626940318,
+          "nasa_score": 8409.95118010252
+        }
+      }
+    ],
+    "unpruned_int8_reference": {
+      "int8_bytes": 26728,
+      "int8_gzip_bytes": 20466,
+      "test_true_rul": {
+        "n": 100,
+        "rmse": 14.903255884839895,
+        "mae": 11.456668696403504,
+        "r2": 0.8713816978600961,
+        "nasa_score": 298.0543146509828
+      }
+    }
+  },
+  "teacher": {
+    "model": "teacher_lstm",
+    "subset": "FD001",
+    "created_utc": "2026-11-27T17:48:17.283479+00:00",
+    "seed": 42,
+    "window": 50,
+    "n_features": 15,
+    "target_scale": 125.0,
+    "params": 33985,
+    "model_file_bytes": 173664,
+    "epochs_run": 22,
+    "epochs_max": 60,
+    "best_val_loss": 0.014543375000357628,
+    "train_seconds": 97.1,
+    "val_capped_rul": {
+      "n": 2872,
+      "rmse": 14.385800727365686,
+      "mae": 10.772413789055992,
+      "r2": 0.8722518743205612,
+      "nasa_score": 7799.660622809375
+    },
+    "test_true_rul": {
+      "n": 100,
+      "rmse": 17.512455902684938,
+      "mae": 12.989141416549682,
+      "r2": 0.8224034335056425,
+      "nasa_score": 408.4887280584035
+    },
+    "test_capped_rul": {
+      "n": 100,
+      "rmse": 15.798262203219627,
+      "mae": 11.919141416549683,
+      "r2": 0.8445792765332893,
+      "nasa_score": 337.41159503133406
+    },
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "logical_cpus": 32,
+      "python": "3.11.9",
+      "tensorflow": "2.16.2",
+      "gpus": []
+    },
+    "config": {
+      "data": {
+        "raw_dir": "data/raw",
+        "processed_dir": "data/processed",
+        "subset": "FD001",
+        "rul_cap": 125,
+        "constant_std_tol": 1e-08,
+        "val_fraction": 0.2,
+        "include_op_settings": false,
+        "per_condition_norm": "auto",
+        "n_conditions": 6
+      },
+      "window": {
+        "length": 50,
+        "stride": 1
+      },
+      "teacher": {
+        "lstm_units": [
+          64,
+          32
+        ],
+        "dense_units": 32,
+        "dropout": 0.2,
+        "l2": 1e-05,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "epochs": 60,
+        "patience": 10
+      }
+    }
+  },
+  "student": {
+    "model": "student_cnn_baseline",
+    "subset": "FD001",
+    "created_utc": "2026-11-27T17:56:00.740006+00:00",
+    "seed": 42,
+    "window": 50,
+    "n_features": 15,
+    "target_scale": 125.0,
+    "params": 18081,
+    "model_file_bytes": 123639,
+    "epochs_run": 20,
+    "best_val_loss": 0.012301641516387463,
+    "train_seconds": 15.0,
+    "val_capped_rul": {
+      "n": 2872,
+      "rmse": 13.226826465616762,
+      "mae": 10.103055958047218,
+      "r2": 0.8920064623585949,
+      "nasa_score": 7900.734333185777
+    },
+    "test_true_rul": {
+      "n": 100,
+      "rmse": 15.179944626109952,
+      "mae": 11.647034754753113,
+      "r2": 0.8665615985991273,
+      "nasa_score": 314.7071876146489
+    },
+    "test_capped_rul": {
+      "n": 100,
+      "rmse": 14.034267917300394,
+      "mae": 10.584170680046082,
+      "r2": 0.8773493604082734,
+      "nasa_score": 282.4946934981484
+    },
+    "hardware": {
+      "platform": "Windows-10-10.0.26300-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "logical_cpus": 32,
+      "python": "3.11.9",
+      "tensorflow": "2.16.2",
+      "gpus": []
+    },
+    "config": {
+      "student": {
+        "filters": [
+          32,
+          32
+        ],
+        "kernel_sizes": [
+          5,
+          3
+        ],
+        "dense_units": 32,
+        "dropout": 0.2,
+        "l2": 1e-05,
+        "learning_rate": 0.001,
+        "batch_size": 128,
+        "epochs": 80,
+        "patience": 12
+      }
+    }
+  }
+}

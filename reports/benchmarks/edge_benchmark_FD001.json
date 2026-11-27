@@ -1,0 +1,188 @@
+{
+  "subset": "FD001",
+  "machine": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 32,
+    "python": "3.11.9",
+    "tensorflow": "2.16.2",
+    "gpus": [],
+    "physical_cpus": 24,
+    "ram_gb": 16.9,
+    "inference_threads": 1
+  },
+  "models": {
+    "teacher_lstm_keras_fp32": {
+      "file": "models\\teacher\\FD001\\teacher_lstm.keras",
+      "file_bytes": 173664,
+      "runtime": "tensorflow-keras",
+      "params": 33985,
+      "latency": {
+        "runs": 500,
+        "warmup": 50,
+        "mean_ms": 226.18059340282343,
+        "median_ms": 198.8959499867633,
+        "p95_ms": 451.697385078296,
+        "min_ms": 181.46869994234294,
+        "max_ms": 544.3624000763521,
+        "std_ms": 74.26370597632364
+      },
+      "memory": {
+        "runtime": "tensorflow-keras",
+        "rss_after_runtime_import_mb": 395.4,
+        "rss_after_model_load_mb": 419.7,
+        "rss_after_inference_mb": 426.5,
+        "model_delta_mb": 31.2
+      }
+    },
+    "student_baseline_keras_fp32": {
+      "file": "models\\student\\FD001\\student_baseline.keras",
+      "file_bytes": 123639,
+      "runtime": "tensorflow-keras",
+      "params": 18081,
+      "latency": {
+        "runs": 500,
+        "warmup": 50,
+        "mean_ms": 10.147821597289294,
+        "median_ms": 9.021450008731335,
+        "p95_ms": 15.18633993109687,
+        "min_ms": 7.48339993879199,
+        "max_ms": 43.38099993765354,
+        "std_ms": 4.203006838127387
+      },
+      "memory": {
+        "runtime": "tensorflow-keras",
+        "rss_after_runtime_import_mb": 395.5,
+        "rss_after_model_load_mb": 418.7,
+        "rss_after_inference_mb": 423.7,
+        "model_delta_mb": 28.2
+      }
+    },
+    "student_tflite_fp32": {
+      "file": "models\\optimized\\FD001\\student_fp32.tflite",
+      "file_bytes": 77704,
+      "runtime": "tensorflow-lite",
+      "params": null,
+      "latency": {
+        "runs": 500,
+        "warmup": 50,
+        "mean_ms": 0.016594199696555734,
+        "median_ms": 0.016200006939470768,
+        "p95_ms": 0.01680001150816679,
+        "min_ms": 0.01580000389367342,
+        "max_ms": 0.0790000194683671,
+        "std_ms": 0.003975437332500772
+      },
+      "memory": {
+        "runtime": "tensorflow-lite",
+        "rss_after_runtime_import_mb": 411.0,
+        "rss_after_model_load_mb": 411.9,
+        "rss_after_inference_mb": 412.1,
+        "model_delta_mb": 1.1
+      }
+    },
+    "student_tflite_int8": {
+      "file": "models\\optimized\\FD001\\student_int8.tflite",
+      "file_bytes": 26728,
+      "runtime": "tensorflow-lite",
+      "params": null,
+      "latency": {
+        "runs": 500,
+        "warmup": 50,
+        "mean_ms": 0.05098639987409115,
+        "median_ms": 0.05000003147870302,
+        "p95_ms": 0.055909960065037005,
+        "min_ms": 0.04800001624971628,
+        "max_ms": 0.14549994375556707,
+        "std_ms": 0.004923030708620402
+      },
+      "memory": {
+        "runtime": "tensorflow-lite",
+        "rss_after_runtime_import_mb": 411.0,
+        "rss_after_model_load_mb": 412.0,
+        "rss_after_inference_mb": 412.2,
+        "model_delta_mb": 1.2
+      }
+    },
+    "student_pruned30_int8": {
+      "file": "models\\optimized\\FD001\\student_pruned30_int8.tflite",
+      "file_bytes": 27112,
+      "runtime": "tensorflow-lite",
+      "params": null,
+      "latency": {
+        "runs": 500,
+        "warmup": 50,
+        "mean_ms": 0.07425340008921921,
+        "median_ms": 0.048600020818412304,
+        "p95_ms": 0.08451495086774229,
+        "min_ms": 0.04770001396536827,
+        "max_ms": 3.2372999703511596,
+        "std_ms": 0.17646381291334695
+      },
+      "memory": {
+        "runtime": "tensorflow-lite",
+        "rss_after_runtime_import_mb": 411.1,
+        "rss_after_model_load_mb": 412.1,
+        "rss_after_inference_mb": 412.2,
+        "model_delta_mb": 1.1
+      }
+    },
+    "student_pruned50_int8": {
+      "file": "models\\optimized\\FD001\\student_pruned50_int8.tflite",
+      "file_bytes": 27112,
+      "runtime": "tensorflow-lite",
+      "params": null,
+      "latency": {
+        "runs": 500,
+        "warmup": 50,
+        "mean_ms": 0.05072440067306161,
+        "median_ms": 0.04994997289031744,
+        "p95_ms": 0.05680496688000857,
+        "min_ms": 0.04780001472681761,
+        "max_ms": 0.0735999783501029,
+        "std_ms": 0.0031257122566668975
+      },
+      "memory": {
+        "runtime": "tensorflow-lite",
+        "rss_after_runtime_import_mb": 411.8,
+        "rss_after_model_load_mb": 412.8,
+        "rss_after_inference_mb": 413.0,
+        "model_delta_mb": 1.1
+      }
+    },
+    "student_pruned70_int8": {
+      "file": "models\\optimized\\FD001\\student_pruned70_int8.tflite",
+      "file_bytes": 27112,
+      "runtime": "tensorflow-lite",
+      "params": null,
+      "latency": {
+        "runs": 500,
+        "warmup": 50,
+        "mean_ms": 0.050086199305951595,
+        "median_ms": 0.04870002157986164,
+        "p95_ms": 0.05380494985729455,
+        "min_ms": 0.047900015488266945,
+        "max_ms": 0.12360000982880592,
+        "std_ms": 0.006016696112037743
+      },
+      "memory": {
+        "runtime": "tensorflow-lite",
+        "rss_after_runtime_import_mb": 411.4,
+        "rss_after_model_load_mb": 412.4,
+        "rss_after_inference_mb": 412.6,
+        "model_delta_mb": 1.2
+      }
+    }
+  },
+  "preprocessing": {
+    "runs": 500,
+    "warmup": 50,
+    "mean_ms": 2.0621205996721983,
+    "median_ms": 1.993150042835623,
+    "p95_ms": 2.220730029512197,
+    "min_ms": 1.895699999295175,
+    "max_ms": 12.437000055797398,
+    "std_ms": 0.5734701537339284,
+    "note": "transform + window of the last 50 raw rows of one engine"
+  }
+}

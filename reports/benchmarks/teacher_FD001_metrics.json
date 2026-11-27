@@ -1,0 +1,74 @@
+{
+  "model": "teacher_lstm",
+  "subset": "FD001",
+  "created_utc": "2026-11-27T17:48:17.283479+00:00",
+  "seed": 42,
+  "window": 50,
+  "n_features": 15,
+  "target_scale": 125.0,
+  "params": 33985,
+  "model_file_bytes": 173664,
+  "epochs_run": 22,
+  "epochs_max": 60,
+  "best_val_loss": 0.014543375000357628,
+  "train_seconds": 97.1,
+  "val_capped_rul": {
+    "n": 2872,
+    "rmse": 14.385800727365686,
+    "mae": 10.772413789055992,
+    "r2": 0.8722518743205612,
+    "nasa_score": 7799.660622809375
+  },
+  "test_true_rul": {
+    "n": 100,
+    "rmse": 17.512455902684938,
+    "mae": 12.989141416549682,
+    "r2": 0.8224034335056425,
+    "nasa_score": 408.4887280584035
+  },
+  "test_capped_rul": {
+    "n": 100,
+    "rmse": 15.798262203219627,
+    "mae": 11.919141416549683,
+    "r2": 0.8445792765332893,
+    "nasa_score": 337.41159503133406
+  },
+  "hardware": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 32,
+    "python": "3.11.9",
+    "tensorflow": "2.16.2",
+    "gpus": []
+  },
+  "config": {
+    "data": {
+      "raw_dir": "data/raw",
+      "processed_dir": "data/processed",
+      "subset": "FD001",
+      "rul_cap": 125,
+      "constant_std_tol": 1e-08,
+      "val_fraction": 0.2,
+      "include_op_settings": false,
+      "per_condition_norm": "auto",
+      "n_conditions": 6
+    },
+    "window": {
+      "length": 50,
+      "stride": 1
+    },
+    "teacher": {
+      "lstm_units": [
+        64,
+        32
+      ],
+      "dense_units": 32,
+      "dropout": 0.2,
+      "l2": 1e-05,
+      "learning_rate": 0.001,
+      "batch_size": 128,
+      "epochs": 60,
+      "patience": 10
+    }
+  }
+}

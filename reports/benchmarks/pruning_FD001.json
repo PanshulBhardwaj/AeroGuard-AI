@@ -1,0 +1,119 @@
+{
+  "student": "baseline",
+  "subset": "FD001",
+  "runs": [
+    {
+      "target_sparsity": 0.3,
+      "prunable_weights": 17760,
+      "zero_weights": 5327,
+      "sparsity": 0.29994369369369367,
+      "total_params": 18081,
+      "nonzero_params_estimate": 12754,
+      "val_rmse_right_after_pruning_before_finetune": 14.524677655111278,
+      "keras_file_bytes": 123161,
+      "keras_file_gzip_bytes": 56417,
+      "int8_tflite_bytes": 27112,
+      "int8_tflite_gzip_bytes": 18009,
+      "int8_test_true_rul": {
+        "n": 100,
+        "rmse": 14.704251245949692,
+        "mae": 11.250964393615723,
+        "r2": 0.8747936701740461,
+        "nasa_score": 285.63473307555046
+      },
+      "fp32_test_true_rul": {
+        "n": 100,
+        "rmse": 15.024539384573016,
+        "mae": 11.523894186019897,
+        "r2": 0.8692797743856364,
+        "nasa_score": 300.24555817262944
+      },
+      "val_capped_rul_fp32": {
+        "n": 2872,
+        "rmse": 12.996928359798103,
+        "mae": 9.997981192507783,
+        "r2": 0.8957279512375665,
+        "nasa_score": 7609.651306344343
+      }
+    },
+    {
+      "target_sparsity": 0.5,
+      "prunable_weights": 17760,
+      "zero_weights": 8880,
+      "sparsity": 0.5,
+      "total_params": 18081,
+      "nonzero_params_estimate": 9201,
+      "val_rmse_right_after_pruning_before_finetune": 18.568262011202254,
+      "keras_file_bytes": 123161,
+      "keras_file_gzip_bytes": 45344,
+      "int8_tflite_bytes": 27112,
+      "int8_tflite_gzip_bytes": 15458,
+      "int8_test_true_rul": {
+        "n": 100,
+        "rmse": 14.84050793416562,
+        "mae": 11.607502961158753,
+        "r2": 0.8724624744427532,
+        "nasa_score": 321.91242635430405
+      },
+      "fp32_test_true_rul": {
+        "n": 100,
+        "rmse": 15.089640503302977,
+        "mae": 11.695463042259217,
+        "r2": 0.8681445023301575,
+        "nasa_score": 321.79057583757174
+      },
+      "val_capped_rul_fp32": {
+        "n": 2872,
+        "rmse": 12.834008823234862,
+        "mae": 9.767644093063216,
+        "r2": 0.8983257157871958,
+        "nasa_score": 7371.904617980633
+      }
+    },
+    {
+      "target_sparsity": 0.7,
+      "prunable_weights": 17760,
+      "zero_weights": 12431,
+      "sparsity": 0.6999436936936937,
+      "total_params": 18081,
+      "nonzero_params_estimate": 5650,
+      "val_rmse_right_after_pruning_before_finetune": 29.548186415028102,
+      "keras_file_bytes": 123161,
+      "keras_file_gzip_bytes": 32721,
+      "int8_tflite_bytes": 27112,
+      "int8_tflite_gzip_bytes": 11682,
+      "int8_test_true_rul": {
+        "n": 100,
+        "rmse": 16.03877184507431,
+        "mae": 12.203597469329834,
+        "r2": 0.8510355371949634,
+        "nasa_score": 362.30496701036964
+      },
+      "fp32_test_true_rul": {
+        "n": 100,
+        "rmse": 16.379699141974626,
+        "mae": 12.404024953842162,
+        "r2": 0.8446353193190705,
+        "nasa_score": 405.243449626285
+      },
+      "val_capped_rul_fp32": {
+        "n": 2872,
+        "rmse": 13.233536534377004,
+        "mae": 10.086665497682885,
+        "r2": 0.8918968626940318,
+        "nasa_score": 8409.95118010252
+      }
+    }
+  ],
+  "unpruned_int8_reference": {
+    "int8_bytes": 26728,
+    "int8_gzip_bytes": 20466,
+    "test_true_rul": {
+      "n": 100,
+      "rmse": 14.903255884839895,
+      "mae": 11.456668696403504,
+      "r2": 0.8713816978600961,
+      "nasa_score": 298.0543146509828
+    }
+  }
+}
